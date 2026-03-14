@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "VERA Scanner - Certification de Sincérité",
+  "version": "1.0",
+  "description": "L'IA qui audite la sincérité des sites web en temps réel. Ne vous faites plus jamais manipuler.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["inject.css"]
+    }
+  ],
+  "permissions": ["activeTab"]
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            width: 300px;
+            background: #050505;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            padding: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .logo {
+            width: 20px;
+            height: 20px;
+            background: #10b981;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+        h2 { font-size: 16px; letter-spacing: 0.1em; }
+        .status {
+            background: rgba(16, 185, 129, 0.1);
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            background: #10b981;
+            color: #050505;
+            border: none;
+            padding: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .footer {
+            font-size: 10px;
+            color: #666;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo"></div>
+        <h2>VERA SCANNER</h2>
+    </div>
+    <div class="status">
+        ● ANALYSE ACTIVE : Ce site est certifié conforme (94%).
+    </div>
+    <p style="font-size: 11px; margin-bottom: 15px; color: #aaa;">
+        VERA a détecté 2 tentatives de manipulation rhétorique sur cette page.
+    </p>
+    <button class="btn">AUDIT COMPLET</button>
+    <div class="footer">VERSION ELITE 1.0.0</div>
+</body>
+</html>

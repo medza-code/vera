@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERA Badge Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald-light: #10b981;
+            --emerald-dark: #064e3b;
+            --emerald-gradient: radial-gradient(circle at top left, #10b981, #065f46);
+            --bg-dark: #0a0a0a;
+            --text-gold: #f59e0b;
+            --transition-speed: 0.8s;
+            --badge-size: 350px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Outfit', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Container 3D pour la rotation */
+        .badge-container {
+            width: var(--badge-size);
+            height: var(--badge-size);
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .badge-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .badge-container:hover .badge-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Base de la forme hexagonale */
+        .badge-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- FACE RECTO (ÉMERAUDE) --- */
+        .face-front {
+            background: var(--emerald-gradient);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Effet Radar / Pulse sur le V */
+        .v-scanner {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .v-icon {
+            font-size: 60px;
+            font-weight: 600;
+            color: white;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        .pulse-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: pulse-aura 2s infinite ease-out;
+        }
+
+        .pulse-layer:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes pulse-aura {
+            0% { transform: scale(0.6); opacity: 0.8; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        .badge-title {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* --- FACE VERSO (AUDIT) --- */
+        .face-back {
+            background: #1a1a1a;
+            transform: rotateY(180deg);
+            padding: 40px;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .audit-header {
+            font-size: 14px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--emerald-light);
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* Jauge de Score Circulaire */
+        .score-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-svg {
+            transform: rotate(-90deg);
+            width: 100px;
+            height: 100px;
+        }
+
+        .score-circle-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 4;
+        }
+
+        .score-circle-val {
+            fill: none;
+            stroke: var(--emerald-light);
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-dasharray: 283;
+            stroke-dashoffset: calc(283 - (283 * 94) / 100);
+            transition: stroke-dashoffset 1s ease-out;
+        }
+
+        .score-text {
+            position: absolute;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .score-text span {
+            font-size: 10px;
+            opacity: 0.6;
+        }
+
+        /* Liste des critères */
+        .criteria-list {
+            list-style: none;
+            width: 80%;
+            margin: 15px 0;
+        }
+
+        .criteria-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            opacity: 0.8;
+        }
+
+        .criteria-item span:last-child {
+            color: var(--emerald-light);
+            font-weight: 600;
+        }
+
+        /* Bouton Action */
+        .btn-proof {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            border-radius: 2px;
+        }
+
+        .btn-proof:hover {
+            background: white;
+            color: black;
+            border-color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            :root {
+                --badge-size: 85vmin;
+            }
+            .badge-title { font-size: 18px; }
+            .v-icon { font-size: 45px; }
+            .audit-header { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="badge-container">
+        <div class="badge-inner">
+            <!-- RECTO -->
+            <div class="badge-face face-front">
+                <div class="v-scanner">
+                    <div class="pulse-layer"></div>
+                    <div class="pulse-layer"></div>
+                    <div class="v-icon">V</div>
+                </div>
+                <h1 class="badge-title">VERA</h1>
+                <p style="font-size: 10px; letter-spacing: 0.5em; opacity: 0.7; text-transform: uppercase; margin-top: 5px;">VÉRIFIÉ</p>
+            </div>
+
+            <!-- VERSO -->
+            <div class="badge-face face-back">
+                <div class="audit-header">Rapport d'Audit</div>
+                
+                <div class="score-container">
+                    <svg class="score-svg">
+                        <circle class="score-circle-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="score-circle-val" cx="50" cy="50" r="45"></circle>
+                    </svg>
+                    <div class="score-text">94<span>/100</span></div>
+                </div>
+
+                <ul class="criteria-list">
+                    <li class="criteria-item">
+                        <span>● Physique</span>
+                        <span>OK!</span>
+                    </li>
+                    <li class="criteria-item">
+                        <span>● Sources</span>
+                        <span>100%</span>
+                    </li>
+                    <li class="criteria-item">
+                        <span>● Biais</span>
+                        <span>0%</span>
+                    </li>
+                </ul>
+
+                <button class="btn-proof" onclick="alert('Chargement des preuves cryptographiques...')">Voir la preuve →</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

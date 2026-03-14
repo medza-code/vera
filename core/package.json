@@ -1,0 +1,16 @@
+{
+  "name": "vera-core-engine",
+  "version": "1.0.0",
+  "description": "Système d'Audit et de Certification de Sincérité VERA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "secure": "node secure_accounts.js"
+  },
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}

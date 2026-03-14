@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport d'Audit VERA #001-2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #10b981;
+            --emerald-dark: #064e3b;
+            --bg-deep: #050505;
+            --bg-card: #0f0f0f;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.08);
+            --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mini-badge {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at top left, var(--emerald), #065f46);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .report-id {
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--emerald);
+            font-weight: 300;
+        }
+
+        /* --- VERDICT CENTRAL --- */
+        .verdict-section {
+            padding: 80px 5%;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+        }
+
+        .score-big {
+            font-size: 120px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .score-big span {
+            font-size: 30px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .reliability-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .reliability-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .reliability-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .reliability-fill {
+            position: absolute;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--emerald-dark), var(--emerald));
+            box-shadow: 0 0 10px var(--emerald);
+            animation: fill-bar 1.5s ease-out forwards;
+        }
+
+        @keyframes fill-bar {
+            to { width: 94%; }
+        }
+
+        /* --- GRILLE D'ANALYSE --- */
+        .analysis-grid {
+            padding: 40px 5% 80px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .analysis-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analysis-card:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            color: var(--emerald);
+            font-size: 12px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--emerald);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .card-content {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Spécifique Sources */
+        .source-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .source-item {
+            font-size: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status-ok { color: var(--emerald); }
+
+        /* --- SIGNATURE IA --- */
+        .ia-signature {
+            border-top: 1px solid var(--border);
+            padding: 60px 5%;
+            background: #000;
+        }
+
+        .signature-box {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .sig-text h3 {
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .sig-code-container {
+            width: 400px;
+            height: 100px;
+            background: rgba(16, 185, 129, 0.02);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            padding: 15px;
+            font-family: monospace;
+            font-size: 10px;
+            color: var(--emerald);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sig-code-scroller {
+            animation: scroll-code 10s linear infinite;
+        }
+
+        @keyframes scroll-code {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .agent-id {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 20px;
+            opacity: 0.5;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .analysis-grid { grid-template-columns: 1fr; }
+            .score-big { font-size: 80px; }
+            .signature-box { flex-direction: column; align-items: flex-start; gap: 30px; }
+            .sig-code-container { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="mini-badge" style="background: radial-gradient(circle at top left, #ef4444, #7f1d1d);">V</div>
+            <div class="report-id">Rapport d'Audit #002-2026</div>
+        </div>
+        <div style="font-size: 10px; opacity: 0.5;">CERTIFIÉ PAR ANTI-GRAVITY</div>
+    </header>
+
+    <main>
+        <!-- VERDICT -->
+        <section class="verdict-section">
+            <div class="score-big" style="color: #ef4444;">25<span>/100</span></div>
+            <div class="reliability-container">
+                <div class="reliability-label">
+                    <span>Fiabilité Globale</span>
+                    <span style="color: #ef4444;">Critique - Risque Élevé</span>
+                </div>
+                <div class="reliability-bar">
+                    <div class="reliability-fill" style="width: 25%; background: linear-gradient(90deg, #7f1d1d, #ef4444); box-shadow: 0 0 10px #ef4444;"></div>
+                </div>
+                <p style="margin-top: 20px; font-weight: 300; color: var(--text-muted); font-size: 14px;">
+                    L'audit a révélé des anomalies scientifiques majeures. Le produit se base sur des impossibilités biologiques et des probabilités statistiques fictives.
+                </p>
+            </div>
+        </section>
+
+        <!-- ANALYSE -->
+        <section class="analysis-grid">
+            <!-- PHYSIQUE / BIO -->
+            <div class="analysis-card" style="border-color: rgba(239, 68, 68, 0.2);">
+                <div class="card-icon" style="color: #ef4444;">Physique & Bio</div>
+                <h2 class="card-title">Anomalie Circadienne</h2>
+                <div class="card-content">
+                    Ajuster un rythme circadien en 48h via des sons est une **impossibilité biologique**. Le cycle humain nécessite 24h d'adaptation par heure de décalage. L'allégation est classée "Pseudo-scientifique".
+                </div>
+            </div>
+
+            <!-- SOURCES -->
+            <div class="analysis-card">
+                <div class="card-icon">Sources</div>
+                <h2 class="card-title">Documentaire</h2>
+                <div class="card-content">
+                    Vérification croisée avec les publications médicales de 2024-2026.
+                    <ul class="source-list">
+                        <li class="source-item"><span>Journal of Sleep Research</span><span style="color: #ef4444;">⚠ Non Conforme</span></li>
+                        <li class="source-item"><span>IEEE Sensors Database</span><span class="status-ok">✔ Conforme</span></li>
+                        <li class="source-item"><span>EFSA Health Claims</span><span style="color: #ef4444;">⚠ Rejeté</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- BIAIS -->
+            <div class="analysis-card" style="border-color: rgba(239, 68, 68, 0.2);">
+                <div class="card-icon" style="color: #ef4444;">Biais</div>
+                <h2 class="card-title">Précision "Mirage"</h2>
+                <div class="card-content">
+                    Indice de manipulation marketing : **68%**. L'affirmation d'une précision de 99% sur une prédiction à 24h est statistiquement frauduleuse au vu des variables externes non monitorées.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ia-signature">
+        <div class="signature-box">
+            <div class="sig-text">
+                <h3>Signature Numérique Agent VERA</h3>
+                <div class="agent-id">AGENT_ID: AG-942-VERA-INIT</div>
+                <p style="font-size: 12px; margin-top: 10px; color: #ef4444;">STATUS: ALERTE ROUGE</p>
+            </div>
+            <div class="sig-code-container" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.1);">
+                <div class="sig-code-scroller">
+                    HASH: 0x8f2a9c1d4e7b6a5f3d1c0e9...<br>
+                    SCANNING: NODE_VERA_01<br>
+                    VERIFYING: REALITY_CHECK_OK<br>
+                    ENCRYPTING: AES-256-GCM<br>
+                    TIMESTAMP: 2026-03-14T01:11:45Z<br>
+                    HASH: 0x8f2a9c1d4e7b6a5f3d1c0e9...<br>
+                    SCANNING: NODE_VERA_01<br>
+                    VERIFYING: REALITY_CHECK_OK<br>
+                    ENCRYPTING: AES-256-GCM<br>
+                    TIMESTAMP: 2026-03-14T01:11:45Z
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

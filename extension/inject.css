@@ -1,0 +1,72 @@
+/* CSS injecté sur les pages web par l'extension VERA */
+
+.vera-badge-injected {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 120px;
+    height: 120px;
+    z-index: 999999;
+    perspective: 1000px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    transition: transform 0.3s ease;
+}
+
+.vera-badge-injected:hover {
+    transform: scale(1.1);
+}
+
+.vera-badge-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.vera-badge-injected:hover .vera-badge-inner {
+    transform: rotateY(180deg);
+}
+
+.vera-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.vera-face-front {
+    background: radial-gradient(circle at top left, #10b981, #065f46);
+    color: white;
+}
+
+.vera-face-back {
+    background: #1a1a1a;
+    color: #10b981;
+    transform: rotateY(180deg);
+    padding: 10px;
+    text-align: center;
+}
+
+.vera-v {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.vera-score {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.vera-label {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
